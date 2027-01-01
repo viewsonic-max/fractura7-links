@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Aunque Te Olvide · 12-string tab</title>
+<style>
+:root {
+  --ink:#132e2c; --teal:#0e4944; --muted:#556763; --paper:#f8f5eb;
+  --edge:#cecfc1; --burnt:#b3441a; --orange:#e97d46; --hover:#f2eddf;
+  --mono:Consolas, "Lucida Console", monospace;
+  --serif:Georgia, "Times New Roman", serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+button,select,input{font:inherit;color:inherit;accent-color:var(--teal);cursor:pointer}
+button{background:none;border:0;padding:0}
+button:focus-visible,select:focus-visible,input:focus-visible,.upload:focus-within{outline:3px solid #d56930;outline-offset:3px}
+button,select,.upload{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:disabled{opacity:.45;cursor:wait}
+svg{display:block}
+.wrap{width:min(1260px,92%);margin:auto}
+.nums,time{font:14px/1 var(--mono);font-variant-numeric:tabular-nums}
+.eyebrow{text-transform:uppercase;font-size:11px;font-weight:700;letter-spacing:.17em}
+header{position:relative;overflow:hidden;background:var(--ink);color:var(--paper)}
+.mast{padding:26px 0 24px;display:flex;justify-content:space-between;align-items:center;position:relative;gap:16px}
+.mast .eyebrow{color:#f6b48b;display:flex;gap:10px;align-items:center}
+.mast .eyebrow:before{content:"";width:28px;height:3px;border-block:1px solid currentColor}
+h1,h2,p{margin:0}
+h1{font:normal clamp(35px,4vw,58px)/1.06 var(--serif);letter-spacing:-.042em;margin-top:8px}
+.tuning{align-self:center;display:grid;gap:5px;text-align:right;font-weight:500;color:#f2efdf}
+.tuning strong{font:600 18px/1.25 var(--mono);letter-spacing:.015em;color:#fff}
+.wave{position:absolute;top:0;left:30%;width:58%;height:100%;opacity:.27;pointer-events:none}
+#deck{position:sticky;top:0;z-index:5;border-bottom:1px solid var(--edge);background:#fffdf6;box-shadow:0 3px 13px #17352f08}
+.controls{display:grid;grid-template-columns:auto 1fr auto auto auto;gap:10px 20px;align-items:center;padding:16px 0 12px}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+#play{border-radius:50%;color:white;background:var(--burnt);width:50px;height:50px;display:grid;place-items:center;grid-row:1/3;transition:background .15s}
+#play:hover{background:#923412}
+#play svg{height:23px;width:23px;fill:currentColor}
+#play[aria-label="Play"] .pause,#play[aria-label="Pause"] .start{display:none}
+.jump{display:flex;align-items:center;gap:5px;min-width:0}
+.jump button{padding:6px;border-radius:4px}
+.jump button:hover,.toggle:hover,.upload:hover,select:hover{background:var(--hover)}
+select{background:transparent;line-height:1.35;padding:5px 3px;border:0;border-radius:4px;font-weight:650}
+#part{max-width:100%;min-width:0;text-overflow:ellipsis;color:var(--teal);font-size:17px}
+.controls .toggle,.speed,.upload{display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;gap:7px;white-space:nowrap}
+.controls .toggle{padding:6px 12px;border-radius:6px;box-shadow:inset 0 0 0 1px var(--edge)}
+.controls .toggle[aria-pressed="true"]{background:#dfece1;color:#104d47;box-shadow:inset 0 0 0 1px #91b6a6}
+.speed{color:var(--muted)}
+#speed{color:var(--ink);min-height:34px}
+.seek{display:flex;gap:14px;align-items:center;grid-column:2/-1}
+.seek time{font-size:13px;color:var(--muted)}
+.seek #now{color:var(--burnt);font-weight:700}
+#timeline{flex:1;min-width:0;width:100%;height:20px;margin:0;-webkit-appearance:none;appearance:none;background:transparent}
+#timeline::-webkit-slider-runnable-track{height:5px;background:linear-gradient(to right,var(--burnt) var(--progress,0%),#dedfd4 var(--progress,0%));border-radius:3px}
+#timeline::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:15px;height:15px;border:2px solid #fffdf6;border-radius:50%;background:var(--burnt);margin-top:-5px;box-shadow:0 0 0 1px #9a3f2266}
+#timeline::-moz-range-track{height:5px;border-radius:3px;background:#dedfd4}
+#timeline::-moz-range-progress{height:5px;border-radius:3px;background:var(--burnt)}
+#timeline::-moz-range-thumb{background:var(--burnt);border:2px solid white;width:12px;height:12px;border-radius:50%}
+.live{display:flex;align-items:center;gap:14px;padding:9px 0 11px;border-top:1px solid #e4e3d9;color:var(--muted);font-size:14px}
+#where{font-weight:700;color:var(--teal);flex-shrink:0}
+#cue{flex:1}
+.meter{display:flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap}
+#clicker{display:inline-flex;align-items:center;gap:5px;border-radius:5px;box-shadow:inset 0 0 0 1px #b4cabc;color:var(--teal);padding:4px 8px;font-size:13px;font-weight:600}
+#clicker[aria-pressed=true]{background:var(--teal);color:white}
+#clicker .icon{width:16px;height:16px}
+#meter{padding:2px 5px;border:1px solid #b4cabc;color:var(--teal);background:#eaf3eb}
+.upload{position:relative;color:var(--teal);border-radius:4px;font-weight:600;padding:3px;cursor:pointer}
+.upload .icon{width:17px;height:17px}
+.upload input{position:absolute;inset:0;width:100%;opacity:0}
+#notice{background:#ffecd5;color:#853713;font-size:14px;font-weight:500;padding:9px 0}
+.key{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;padding:16px 0 0;font-size:14px;color:var(--muted)}
+.key strong{color:var(--ink)}
+.key em{color:var(--burnt);font-style:normal;font-weight:600}
+.section{padding:27px 0 12px}
+.heading{display:flex;gap:14px;align-items:baseline;margin-bottom:11px}
+.heading time{font-size:14px;color:var(--burnt);font-weight:bold}
+h2{font:normal 27px/1.2 var(--serif);letter-spacing:-.02em}
+.hint{color:var(--muted);font-size:14px;flex:1;margin-left:5px}
+.sheet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--edge);background:#fffdf7}
+.bar{position:relative;text-align:left;display:flex;flex-direction:column;padding:12px 0 6px;min-width:0;box-shadow:inset -1px 0 0 var(--edge),inset 0 -1px 0 #e0e1d7;isolation:isolate}
+.bar:nth-child(4n+1){border-left:1px solid var(--edge)}
+.bar:hover{background:var(--hover)}
+.bar:focus-visible{z-index:3;outline-offset:-2px}
+.bar.current{background:#e1ede3;box-shadow:inset 0 3px 0 var(--teal),inset 0 -1px 0 #b1c9bb,inset -1px 0 0 #b1c9bb}
+.bar.current:hover{background:#d9e9dc}
+.bar-head{display:flex;align-items:baseline;gap:10px;margin:0 6% 3px}
+.bar-no{font:13px/1.1 var(--mono);color:var(--muted)}
+.chord{font-size:20px;font-weight:700;line-height:1.15;letter-spacing:-.035em}
+.shape{font-size:14px;color:var(--burnt);font-weight:600;margin-left:auto}
+.tab{width:100%;display:block;line-height:1}
+.tab text{font-family:var(--mono);text-anchor:middle}
+.line{stroke:#80908b;stroke-width:.8}
+.string{font-size:12px;fill:#4d655f}
+.beat{font-size:12px;fill:#67746f}
+.down{font-weight:700;fill:var(--burnt)}
+.divide{stroke:#536a61;stroke-opacity:.5;stroke-width:.85;stroke-dasharray:2,3}
+.three,.simple .six{display:none}.simple .three{display:inline}
+.fret{font-size:15px;fill:var(--ink);font-weight:700;stroke:#fffdf7;stroke-width:4;stroke-linejoin:round;paint-order:stroke fill}
+.bar:hover .fret{stroke:var(--hover)}
+.current .fret,.current:hover .fret{stroke:#e1ede3}
+.tag{display:block;min-height:20px;color:#435d55;font-size:13px;line-height:1.28;font-style:italic;text-align:center;padding:0 6px 3px}
+.cursor{display:none;pointer-events:none;fill:var(--burnt);stroke:var(--burnt)}
+.current .cursor{display:block}
+footer{margin-top:24px;padding:20px 0 38px;border-top:1px solid var(--edge);display:flex;justify-content:space-between;align-items:baseline;gap:15px;color:var(--muted);font-size:14px}
+footer button{font-weight:600;color:var(--teal);flex-shrink:0}
+@media(max-width:1080px){
+ .wrap{width:95%}.controls{column-gap:12px}.key{font-size:13px}
+ .bar-head{gap:7px}.chord{font-size:18px}.shape{font-size:13px}
+}
+@media(max-width:940px){
+ .sheet{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bar:nth-child(odd){border-left:1px solid var(--edge)}
+ .controls{column-gap:9px}.toggle span{display:none}.speed span{display:none}
+ .bar-head{margin:0 7% 1px;gap:14px}.chord{font-size:21px}.shape{font-size:15px}
+ .hint{flex-basis:100%;margin-left:0}.heading{flex-wrap:wrap;gap:4px 12px}
+ .wave{left:30%;width:55%}.tuning{font-size:13px}.meter span{display:none}
+}
+@media(max-width:700px){
+ .wrap{width:94%}.mast{display:block;padding:18px 0}.wave{left:37%;width:80%}
+ .eyebrow{font-size:10px}.tuning{display:flex;flex-wrap:wrap;margin-top:10px;gap:4px 14px;text-align:left}
+ .tuning strong{font-size:14px}.controls{grid-template-columns:auto 1fr auto auto;gap:6px 9px;padding:9px 0 5px}
+ #play{width:42px;height:42px;grid-row:auto}.jump{grid-column:2/-1;gap:2px}
+ .jump button{padding:5px}#part{font-size:16px;flex:1}.seek{grid-column:1/-1;grid-row:2;gap:10px}
+ .controls .toggle{padding:6px 9px;gap:6px;font-size:13px}.toggle span{display:inline}
+ .speed{grid-column:1/3;justify-self:start;gap:4px}.speed span{display:inline;font-size:13px}
+ .live{gap:10px;padding:5px 0;font-size:13px}#cue{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ .upload{font-size:13px}.key{gap:4px}.section{padding:20px 0 8px}h2{font-size:24px}
+ .bar-head{gap:9px}.chord{font-size:18px}.shape{font-size:13px}.tag{font-size:12px}
+}
+@media(max-width:365px){#cue{display:none}#where{margin-right:auto}}
+@media(max-width:490px){
+ .live{gap:7px}.live #clicker{padding:4px 6px}.live #clicker .icon{display:none}
+ .sheet{grid-template-columns:1fr}.bar{border-left:1px solid var(--edge)}
+ .speed span{display:none}.chord{font-size:21px}.shape{font-size:15px}.bar-head{gap:14px}
+ .tag{font-size:14px}.hint{font-size:13px}.upload .icon{display:none}.key{font-size:13px}
+}
+@media(max-height:520px){
+ .live{padding:2px 0}.controls{padding:6px 0;row-gap:4px}#play{width:39px;height:39px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <svg class="wave" viewBox="0 0 660 130" preserveAspectRatio="none" aria-hidden="true">
+   <g stroke="#9bd7bc" stroke-width="1" fill="none" id="strings"></g>
+ </svg>
+ <div class="wrap mast">
+  <div><div class="eyebrow">12-string guitar &nbsp; / &nbsp; Corridos tumbados</div><h1 id="title">Aunque Te Olvide</h1></div>
+  <div class="tuning"><strong id="timeSig">Capo 1 · 6/8 · 98 bpm</strong><span>Ibanez AEG1221-BOT &nbsp;·&nbsp; E A D G B e</span></div>
+ </div>
+</header>
+<audio id="audio" preload="metadata"></audio>
+<div id="deck">
+ <div class="wrap">
+  <div class="controls">
+   <button id="play" aria-label="Play" title="Play or pause (Space)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="start" d="M6 3 L21 12 6 21Z"/><path class="pause" d="M5 3H10V21H5ZM14 3H19V21H14Z"/></svg>
+   </button>
+   <div class="jump">
+    <button id="prev" aria-label="Previous section" title="Previous section"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <select id="part" aria-label="Section"></select>
+    <button id="next" aria-label="Next section" title="Next section"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+   </div>
+   <label class="speed"><span>Speed</span><select id="speed" aria-label="Playback speed">
+    <option value=".5">0.5×</option><option value=".6">0.6×</option><option value=".7">0.7×</option><option value=".75">0.75×</option>
+    <option value=".8">0.8×</option><option value=".9">0.9×</option><option value="1" selected>1×</option>
+   </select></label>
+   <button id="loop" class="toggle" aria-pressed="false" aria-label="Loop section" title="Loop the current section">
+    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m14 2 4 4-4 4M3 11v-1q0-4 4-4h11m-8 16-4-4 4-4m11-1v1q0 4-4 4H6"/></svg>
+    <span>Loop section</span>
+   </button>
+   <button id="follow" class="toggle" aria-pressed="true" aria-label="Follow playback" title="Scroll with the music">
+    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h5m-5 7h5m-5 7h5M16 4v16m-4-4 4 4 4-4"/></svg>
+    <span>Follow</span>
+   </button>
+   <div class="seek"><time id="now">0:00</time><input id="timeline" type="range" aria-label="Position in recording" min="0" max="294.88" step="0.01" value="0"><time id="length">4:55</time></div>
+  </div>
+  <div class="live">
+   <span id="where" class="nums">Intro</span><span id="cue"></span>
+   <label class="meter" title="Change the count without changing playback speed"><span>Count</span><select id="meter" aria-label="Counting pattern">
+    <option value="6">6/8 · 98</option><option value="3">3/4 · 147</option>
+   </select></label>
+   <button id="clicker" type="button" aria-pressed="false" aria-label="Beat click" title="Hear two beats in 6/8 or three beats in 3/4">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3H8L3 21H21L18 10M7 15H18M12 19L20 3M15 7L19 9"/></svg>Click
+   </button>
+   <label class="upload" title="Choose a local copy of your recording">
+    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18V5h7l2 3h9v4M3 19h16l3-8H6Z"/></svg>
+    <span id="fileLabel">Open WAV</span><input id="file" type="file" accept=".wav,audio/wav" aria-label="Choose the original WAV">
+   </label>
+  </div>
+ </div>
+ <div id="notice" role="status" hidden><div class="wrap" id="message"></div></div>
+</div>
+<main class="wrap">
+ <div class="key">
+  <span><strong>Concert chord</strong> &nbsp;·&nbsp; <em>Capo shape</em> &nbsp;·&nbsp; Frets count from the capo. Each line is a pair.</span>
+  <span><strong>0</strong> open &nbsp; <strong>x</strong> muted stroke &nbsp;·&nbsp; Select a bar to jump. Turn on <strong>Click</strong> to hear the accents.</span>
+  <span id="count">Count <em>1</em> 2 3 &nbsp; <em>4</em> 5 6 &nbsp;·&nbsp; Dotted quarter = 98 bpm</span>
+ </div>
+ <div id="score"></div>
+ <footer><p><span id="source"></span><br>Single-guitar arrangement from the stereo mix. Includes the brass melody, bass fills and adapted rhythm strokes.</p><button id="top">Back to top ↑</button></footer>
+</main>
+<script id="data" type="application/json">{"title":"Aunque Te Olvide","source":"Aunque Te Olvide v.2.2.1.1.wav","sections":[{"bar":1,"name":"Opening","hint":"Start the first two downstrokes just ahead of the count. Let all six pairs ring on Em."},{"bar":9,"name":"Bass and brass pickup","hint":"Keep the upper brushes short. Switch to the high pairs for the horn line in bars 14 and 15."},{"bar":17,"name":"High hook","hint":"Pick both top pairs together. Slide 10/8 up two frets on the second attack of the turnaround, then sustain."},{"bar":33,"name":"Verse 1","hint":"Settle back into the low register. Alternate single bass notes with short upper strokes on the fourth and sixth eighths."},{"bar":49,"name":"Verse 1 response","hint":"Bring out the G to Ab figure under the voice. Ease up before the longer chords."},{"bar":57,"name":"First build","hint":"Let the chords overlap the voice. Leave two full bars of silence before the chorus."},{"bar":73,"name":"Chorus 1","hint":"Punch the low note, brush the top pairs on the fourth and sixth eighths, then let the bass runs answer the vocal."},{"bar":89,"name":"Instrumental return","hint":"The hook starts on the D and G pairs. Let the open G answer fret 4 on D before moving to the high thirds."},{"bar":105,"name":"Verse 2","hint":"Short downstrokes answer the bass. Silence the pairs with the edge of the picking hand."},{"bar":121,"name":"Verse 2 response","hint":"Open up the brushes a little. Use just the root and fifth over the last two bars."},{"bar":129,"name":"Second build","hint":"The high thirds return behind the voice. Keep them softer here and let the last G and C hang."},{"bar":137,"name":"Chorus 2","hint":"Use the same bass pulse. Stay on the minor third at the end and sustain into the bridge."},{"bar":153,"name":"Quiet bridge","hint":"Let each chord decay. Pick the two rising answers in the last three slots. Stop before the vocal pickup."},{"bar":169,"name":"Third verse","hint":"Leave more room between bass notes. Let the brushes grow through the second half."},{"bar":185,"name":"Last build","hint":"Bring the strums forward, then let the Bbm chord fade before the two-bar stop."},{"bar":197,"name":"Chorus 3","hint":"Use broad downstrokes at the changes. Leave space at the cutoff before the low figure returns."},{"bar":213,"name":"Outro","hint":"Return to the low hook. Let the vocal have the two empty bars before the final picking figure."},{"bar":230,"name":"Acoustic ending","hint":"Let the low E pair ring. Move to D fret 7 for Bb while the open G keeps sounding. Stop picking at the roll."}],"bars":[{"n":1,"t":2.32,"end":3.6647,"ch":"Fm","shape":"Em","tag":"Roll in early","events":[[0,["0","2","2","0","0","0"]]]},{"n":2,"t":3.6647,"end":4.8905,"ch":"Fm","shape":"Em","tag":"Hold","events":[]},{"n":3,"t":4.8905,"end":6.1162,"ch":"Fm","shape":"Em","tag":"Hold","events":[]},{"n":4,"t":6.1162,"end":7.14,"ch":"Fm","shape":"Em","tag":"Hold","events":[]},{"n":5,"t":7.14,"end":8.5677,"ch":"Cm","shape":"Bm","tag":"Roll in early","events":[[0,["-","2","4","4","3","2"]]]},{"n":6,"t":8.5677,"end":9.7934,"ch":"Cm","shape":"Bm","tag":"Hold","events":[]},{"n":7,"t":9.7934,"end":11.0192,"ch":"Cm","shape":"Bm","tag":"Hold","events":[]},{"n":8,"t":11.0192,"end":12.2449,"ch":"Cm","shape":"Bm","tag":"Hold","events":[]},{"n":9,"t":12.2449,"end":13.4703,"ch":"Bbm","shape":"Am","tag":"Bass, then brushes","events":[[0,["-","0","-","-","-","-"]],[3,["-","-","-","2","1","0"]],[5,["-","-","-","2","1","0"]]]},{"n":10,"t":13.4703,"end":14.6956,"ch":"Bbm","shape":"Am","tag":"Into Db","events":[[3,["-","-","-","2","1","0"]],[4,["-","0","-","-","-","-"]],[5,["-","2","-","-","-","-"]]]},{"n":11,"t":14.6956,"end":15.921,"ch":"Db","shape":"C","tag":"","events":[[0,["-","3","2","0","1","0"]],[3,["-","-","-","0","1","0"]],[5,["-","-","-","0","1","0"]]]},{"n":12,"t":15.921,"end":17.1464,"ch":"Db","shape":"C","tag":"","events":[[2,["-","-","-","-","1","-"]],[3,["-","-","-","-","3","-"]],[4,["-","3","-","-","-","-"]],[5,["-","3","-","-","-","-"]]]},{"n":13,"t":17.1464,"end":18.3717,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","4","4","3","2"]],[3,["-","-","-","4","3","2"]],[5,["-","-","-","4","3","2"]]]},{"n":14,"t":18.3717,"end":19.5971,"ch":"Cm","shape":"Bm","tag":"Double pick","events":[[0,["-","-","-","-","-","2"]],[0.5,["-","-","-","-","-","2"]],[1,["-","-","-","-","-","2"]],[1.5,["-","-","-","-","-","2"]],[2,["-","-","-","-","-","2"]],[3,["-","-","-","-","-","0"]],[4,["-","-","-","-","-","2"]],[5,["-","-","-","-","-","3"]]]},{"n":15,"t":19.5971,"end":20.8225,"ch":"C7","shape":"B7","tag":"Horn line","events":[[0,["-","-","-","-","4","2"]],[1,["-","-","-","-","5","3"]],[2,["-","-","-","-","4","2"]],[3,["-","-","-","-","5","3"]],[4,["-","-","-","-","4","2"]]]},{"n":16,"t":20.8225,"end":22.0478,"ch":"C7","shape":"B7","tag":"Walk down","events":[[0,["-","2","-","-","-","-"]],[1,["-","3","-","-","-","-"]],[2,["-","2","-","-","-","-"]],[3,["-","0","-","-","-","-"]],[4,["3","-","-","-","-","-"]],[5,["2","-","-","-","-","-"]]]},{"n":17,"t":22.0478,"end":23.2748,"ch":"Fm","shape":"Em","tag":"B + high e","events":[[0,["-","-","-","-","7","5"]],[1,["-","-","-","-","8","7"]],[2,["-","-","-","-","7","5"]],[3,["-","-","-","-","8","7"]],[4,["-","-","-","-","7","5"]],[5,["-","-","-","-","8","7"]]]},{"n":18,"t":23.2748,"end":24.5018,"ch":"Fm","shape":"Em","tag":"","events":[[0,["-","-","-","-","7","5"]],[1,["-","-","-","-","8","7"]],[2,["-","-","-","-","7","5"]],[3,["-","-","-","-","8","7"]],[4,["-","-","-","-","7","5"]],[5,["-","-","-","-","8","7"]]]},{"n":19,"t":24.5018,"end":25.7288,"ch":"Fm","shape":"Em","tag":"","events":[[0,["-","-","-","-","7","5"]],[1,["-","-","-","-","8","7"]],[2,["-","-","-","-","7","5"]],[3,["-","-","-","-","8","7"]],[4,["-","-","-","-","7","5"]],[5,["-","-","-","-","8","7"]]]},{"n":20,"t":25.7288,"end":26.9558,"ch":"Fm","shape":"Em","tag":"Quick slide","events":[[0,["-","-","-","-","10","8"]],[2,["-","-","-","-","10","8"]],[2.5,["-","-","-","-","12","10"]],[5,["-","-","-","-","8","7"]]]},{"n":21,"t":26.9558,"end":28.1828,"ch":"Cm","shape":"Bm","tag":"B + high e","events":[[0,["-","-","-","-","7","5"]],[1,["-","-","-","-","8","7"]],[2,["-","-","-","-","7","5"]],[3,["-","-","-","-","8","7"]],[4,["-","-","-","-","7","5"]],[5,["-","-","-","-","8","7"]]]},{"n":22,"t":28.1828,"end":29.4098,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","-","-","-","7","5"]],[1,["-","-","-","-","8","7"]],[2,["-","-","-","-","7","5"]],[3,["-","-","-","-","8","7"]],[4,["-","-","-","-","7","5"]],[5,["-","-","-","-","8","7"]]]},{"n":23,"t":29.4098,"end":30.6367,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","-","-","-","7","5"]],[1,["-","-","-","-","8","7"]],[2,["-","-","-","-","7","5"]],[3,["-","-","-","-","8","7"]],[4,["-","-","-","-","7","5"]],[5,["-","-","-","-","8","7"]]]},{"n":24,"t":30.6367,"end":31.8637,"ch":"Cm","shape":"Bm","tag":"Quick slide","events":[[0,["-","-","-","-","10","8"]],[2,["-","-","-","-","10","8"]],[2.5,["-","-","-","-","12","10"]],[5,["-","-","-","-","10","7"]]]},{"n":25,"t":31.8637,"end":33.0907,"ch":"Bbm","shape":"Am","tag":"","events":[[0,["-","-","-","-","7","5"]],[1,["-","-","-","-","8","7"]],[2,["-","-","-","-","7","5"]],[3,["-","-","-","-","8","7"]],[4,["-","-","-","-","7","5"]],[5,["-","-","-","-","8","7"]]]},{"n":26,"t":33.0907,"end":34.3177,"ch":"Bbm","shape":"Am","tag":"","events":[[0,["-","-","-","-","7","5"]],[1,["-","-","-","-","8","7"]],[2,["-","-","-","-","7","5"]],[3,["-","-","-","-","8","7"]],[4,["-","-","-","-","7","5"]],[5,["-","-","-","-","8","7"]]]},{"n":27,"t":34.3177,"end":35.5447,"ch":"Db","shape":"C","tag":"","events":[[0,["-","-","-","-","7","5"]],[1,["-","-","-","-","8","7"]],[2,["-","-","-","-","7","5"]],[3,["-","-","-","-","8","7"]],[4,["-","-","-","-","7","5"]],[5,["-","-","-","-","8","7"]]]},{"n":28,"t":35.5447,"end":36.7717,"ch":"Db","shape":"C","tag":"Quick slide","events":[[0,["-","-","-","-","10","8"]],[2,["-","-","-","-","10","8"]],[2.5,["-","-","-","-","12","10"]],[5,["-","-","-","-","10","8"]]]},{"n":29,"t":36.7717,"end":37.9987,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","-","-","-","7","5"]],[1,["-","-","-","-","8","7"]],[2,["-","-","-","-","7","5"]],[3,["-","-","-","-","8","7"]],[4,["-","-","-","-","7","5"]],[5,["-","-","-","-","8","7"]]]},{"n":30,"t":37.9987,"end":39.2257,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","-","-","-","7","5"]],[1,["-","-","-","-","8","7"]],[2,["-","-","-","-","7","5"]],[3,["-","-","-","-","8","7"]],[4,["-","-","-","-","7","5"]],[5,["-","-","-","-","8","7"]]]},{"n":31,"t":39.2257,"end":40.4527,"ch":"C7","shape":"B7","tag":"Move down","events":[[0,["-","-","-","-","4","2"]],[1,["-","-","-","-","5","3"]],[2,["-","-","-","-","4","2"]],[3,["-","-","-","-","5","3"]],[4,["-","-","-","-","4","2"]]]},{"n":32,"t":40.4527,"end":41.6797,"ch":"C7","shape":"B7","tag":"Hold the top line","events":[[0,["-","-","-","-","7","7"]]]},{"n":33,"t":41.6797,"end":42.9051,"ch":"Fm","shape":"Em","tag":"","events":[[0,["0","-","-","-","-","-"]],[3,["-","-","-","0","0","0"]],[4,["-","2","-","-","-","-"]],[5,["-","-","-","0","0","0"]]]},{"n":34,"t":42.9051,"end":44.1306,"ch":"Fm","shape":"Em","tag":"","events":[[0,["0","-","-","-","-","-"]],[2,["-","-","-","x","x","x"]],[3,["-","-","-","0","0","0"]],[5,["-","-","-","0","0","0"]]]},{"n":35,"t":44.1306,"end":45.3561,"ch":"Fm","shape":"Em","tag":"","events":[[0,["0","-","-","-","-","-"]],[3,["-","-","-","0","0","0"]],[4,["-","2","-","-","-","-"]],[5,["-","-","-","0","0","0"]]]},{"n":36,"t":45.3561,"end":46.5816,"ch":"Fm","shape":"Em","tag":"Bass climb","events":[[0,["0","-","-","-","-","-"]],[1,["2","-","-","-","-","-"]],[2,["3","-","-","-","-","-"]],[3,["-","0","-","-","-","-"]],[5,["-","3","-","-","-","-"]]]},{"n":37,"t":46.5816,"end":47.8071,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","-","-","-","-"]],[3,["-","-","-","4","3","2"]],[4,["2","-","-","-","-","-"]],[5,["-","-","-","4","3","2"]]]},{"n":38,"t":47.8071,"end":49.0326,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","-","-","-","-"]],[2,["-","-","-","x","x","x"]],[3,["-","-","-","4","3","2"]],[5,["-","-","-","4","3","2"]]]},{"n":39,"t":49.0326,"end":50.2581,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","-","-","-","-"]],[3,["-","-","-","4","3","2"]],[4,["2","-","-","-","-","-"]],[5,["-","-","-","4","3","2"]]]},{"n":40,"t":50.2581,"end":51.4836,"ch":"Cm","shape":"Bm","tag":"Climb","events":[[0,["-","2","-","-","-","-"]],[1,["-","3","-","-","-","-"]],[2,["-","-","0","-","-","-"]],[3,["-","-","2","-","-","-"]],[4,["-","-","4","-","-","-"]],[5,["-","-","-","2","-","-"]]]},{"n":41,"t":51.4836,"end":52.7091,"ch":"Bbm","shape":"Am","tag":"","events":[[0,["-","0","-","-","-","-"]],[3,["-","-","-","2","1","0"]],[5,["-","-","-","2","1","0"]]]},{"n":42,"t":52.7091,"end":53.9346,"ch":"Bbm","shape":"Am","tag":"","events":[[0,["-","0","-","-","-","-"]],[3,["-","-","-","2","1","0"]],[4,["-","0","-","-","-","-"]],[5,["-","2","-","-","-","-"]]]},{"n":43,"t":53.9346,"end":55.16,"ch":"Db","shape":"C","tag":"","events":[[0,["-","3","2","0","1","0"]],[3,["-","-","-","0","1","0"]],[4,["3","-","-","-","-","-"]],[5,["-","-","-","0","1","0"]]]},{"n":44,"t":55.16,"end":56.3855,"ch":"Db","shape":"C","tag":"","events":[[0,["-","3","-","-","-","-"]],[3,["-","-","-","0","1","0"]],[5,["-","-","-","0","1","0"]]]},{"n":45,"t":56.3855,"end":57.611,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","-","-","-","-"]],[3,["-","-","-","4","3","2"]],[4,["2","-","-","-","-","-"]],[5,["-","-","-","4","3","2"]]]},{"n":46,"t":57.611,"end":58.8365,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","-","-","-","-"]],[2,["2","-","-","-","-","-"]],[3,["-","-","-","4","3","2"]],[4,["-","-","0","-","-","-"]],[5,["-","3","-","-","-","-"]]]},{"n":47,"t":58.8365,"end":60.062,"ch":"Cm7","shape":"Bm7","tag":"","events":[[0,["-","2","0","2","0","2"]],[3,["-","-","-","2","0","2"]],[5,["-","-","-","2","0","2"]]]},{"n":48,"t":60.062,"end":61.2875,"ch":"Cm7","shape":"Bm7","tag":"Walk down","events":[[0,["-","2","-","-","-","-"]],[1,["-","3","-","-","-","-"]],[2,["-","2","-","-","-","-"]],[3,["-","0","-","-","-","-"]],[4,["3","-","-","-","-","-"]],[5,["2","-","-","-","-","-"]]]},{"n":49,"t":61.2875,"end":62.5119,"ch":"Fm","shape":"Em","tag":"Light brushes","events":[[0,["-","-","4","-","-","-"]],[1,["-","-","-","0","-","-"]],[2,["-","-","4","-","-","-"]],[3,["-","-","-","0","0","0"]],[4,["-","-","4","-","-","-"]],[5,["-","-","-","0","0","0"]]]},{"n":50,"t":62.5119,"end":63.7362,"ch":"Fm","shape":"Em","tag":"","events":[[0,["-","-","4","-","-","-"]],[1,["-","-","-","0","-","-"]],[2,["-","-","4","-","-","-"]],[3,["-","-","-","0","-","-"]],[4,["-","-","4","-","-","-"]],[5,["-","-","-","0","-","-"]]]},{"n":51,"t":63.7362,"end":64.9606,"ch":"Fm","shape":"Em","tag":"","events":[[0,["0","-","-","-","-","-"]],[3,["-","-","-","0","0","0"]],[4,["-","2","-","-","-","-"]],[5,["-","-","-","0","0","0"]]]},{"n":52,"t":64.9606,"end":66.1849,"ch":"Fm","shape":"Em","tag":"Bass climb","events":[[0,["0","-","-","-","-","-"]],[1,["2","-","-","-","-","-"]],[2,["3","-","-","-","-","-"]],[3,["-","0","-","-","-","-"]],[5,["-","3","-","-","-","-"]]]},{"n":53,"t":66.1849,"end":67.4093,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","4","4","3","2"]],[3,["-","-","-","4","3","2"]],[4,["2","-","-","-","-","-"]],[5,["-","-","-","4","3","2"]]]},{"n":54,"t":67.4093,"end":68.6337,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","-","-","-","-"]],[2,["2","-","-","-","-","-"]],[3,["-","-","-","4","3","2"]],[4,["-","-","0","-","-","-"]],[5,["-","3","-","-","-","-"]]]},{"n":55,"t":68.6337,"end":69.858,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","-","-","-","-"]],[3,["-","-","-","4","3","2"]],[5,["-","-","-","4","3","2"]]]},{"n":56,"t":69.858,"end":71.0824,"ch":"Cm","shape":"Bm","tag":"Into Bbm","events":[[0,["-","2","-","-","-","-"]],[2,["-","-","0","-","-","-"]],[3,["-","-","2","-","-","-"]],[4,["-","-","4","-","-","-"]],[5,["-","-","-","0","-","-"]]]},{"n":57,"t":71.0824,"end":72.3073,"ch":"Bbm","shape":"Am","tag":"Let ring","events":[[0,["-","0","2","2","1","0"]]]},{"n":58,"t":72.3073,"end":73.5322,"ch":"Bbm","shape":"Am","tag":"Hold","events":[]},{"n":59,"t":73.5322,"end":74.7571,"ch":"Db","shape":"C","tag":"Let ring","events":[[0,["-","3","2","0","1","0"]]]},{"n":60,"t":74.7571,"end":75.982,"ch":"Db","shape":"C","tag":"Hold","events":[]},{"n":61,"t":75.982,"end":77.2069,"ch":"Cm","shape":"Bm","tag":"Let ring","events":[[0,["-","2","4","4","3","2"]]]},{"n":62,"t":77.2069,"end":78.4318,"ch":"Cm","shape":"Bm","tag":"Hold","events":[]},{"n":63,"t":78.4318,"end":79.6568,"ch":"Cm","shape":"Bm","tag":"Light strokes","events":[[0,["-","2","4","4","3","2"]],[3,["-","-","-","4","3","2"]],[5,["-","-","-","4","3","2"]]]},{"n":64,"t":79.6568,"end":80.8817,"ch":"Cm","shape":"Bm","tag":"Lead in","events":[[0,["-","-","4","4","3","-"]],[3,["-","-","-","4","3","2"]],[5,["-","0","-","-","-","-"]]]},{"n":65,"t":80.8817,"end":82.1066,"ch":"Bbm","shape":"Am","tag":"Let ring","events":[[0,["-","0","2","2","1","0"]]]},{"n":66,"t":82.1066,"end":83.3315,"ch":"Bbm","shape":"Am","tag":"Step up","events":[[3,["-","-","-","2","1","0"]],[4,["-","2","-","-","-","-"]]]},{"n":67,"t":83.3315,"end":84.5564,"ch":"Db","shape":"C","tag":"Let ring","events":[[0,["-","3","2","0","1","0"]]]},{"n":68,"t":84.5564,"end":85.7813,"ch":"Db","shape":"C","tag":"Into Cm","events":[[5,["-","-","4","-","-","-"]]]},{"n":69,"t":85.7813,"end":87.0003,"ch":"Cm","shape":"Bm","tag":"Let ring","events":[[0,["-","2","4","4","3","2"]]]},{"n":70,"t":87.0003,"end":88.2193,"ch":"Cm","shape":"Bm","tag":"Cut at barline","events":[]},{"n":71,"t":88.2193,"end":89.4383,"ch":"N.C.","shape":"","tag":"Damp all pairs","events":[]},{"n":72,"t":89.4383,"end":90.6572,"ch":"N.C.","shape":"","tag":"Voice alone","events":[]},{"n":73,"t":90.6572,"end":91.8817,"ch":"Fm","shape":"Em","tag":"Strong entry","events":[[0,["0","2","2","0","0","0"]],[3,["-","-","-","0","0","0"]],[4,["-","2","-","-","-","-"]],[5,["-","-","-","0","0","0"]]]},{"n":74,"t":91.8817,"end":93.1061,"ch":"Fm","shape":"Em","tag":"","events":[[0,["0","-","-","-","-","-"]],[2,["-","-","-","x","x","x"]],[3,["-","-","-","0","0","0"]],[5,["-","-","-","0","0","0"]]]},{"n":75,"t":93.1061,"end":94.3305,"ch":"Fm","shape":"Em","tag":"","events":[[0,["0","-","-","-","-","-"]],[3,["-","-","-","0","0","0"]],[4,["-","2","-","-","-","-"]],[5,["-","-","-","0","0","0"]]]},{"n":76,"t":94.3305,"end":95.555,"ch":"Fm","shape":"Em","tag":"Bass climb","events":[[0,["0","-","-","-","-","-"]],[1,["2","-","-","-","-","-"]],[2,["3","-","-","-","-","-"]],[3,["-","0","-","-","-","-"]],[5,["-","3","-","-","-","-"]]]},{"n":77,"t":95.555,"end":96.7794,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","4","4","3","2"]],[3,["-","-","-","4","3","2"]],[4,["2","-","-","-","-","-"]],[5,["-","-","-","4","3","2"]]]},{"n":78,"t":96.7794,"end":98.0038,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","-","-","-","-"]],[2,["2","-","-","-","-","-"]],[3,["-","-","-","4","3","2"]],[4,["-","-","0","-","-","-"]],[5,["-","3","-","-","-","-"]]]},{"n":79,"t":98.0038,"end":99.2282,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","-","-","-","-"]],[3,["-","-","-","4","3","2"]],[4,["2","-","-","-","-","-"]],[5,["-","-","-","4","3","2"]]]},{"n":80,"t":99.2282,"end":100.4527,"ch":"Cm","shape":"Bm","tag":"Climb","events":[[0,["-","2","-","-","-","-"]],[1,["-","3","-","-","-","-"]],[2,["-","-","0","-","-","-"]],[3,["-","-","2","-","-","-"]],[4,["-","-","4","-","-","-"]],[5,["-","-","-","2","-","-"]]]},{"n":81,"t":100.4527,"end":101.6771,"ch":"Bbm","shape":"Am","tag":"","events":[[0,["-","0","2","2","1","0"]],[3,["-","-","-","2","1","0"]],[5,["-","-","-","2","1","0"]]]},{"n":82,"t":101.6771,"end":102.9015,"ch":"Bbm","shape":"Am","tag":"","events":[[0,["-","0","-","-","-","-"]],[3,["-","-","-","2","1","0"]],[4,["-","0","-","-","-","-"]],[5,["-","2","-","-","-","-"]]]},{"n":83,"t":102.9015,"end":104.1259,"ch":"Db","shape":"C","tag":"","events":[[0,["-","3","2","0","1","0"]],[3,["-","-","-","0","1","0"]],[4,["3","-","-","-","-","-"]],[5,["-","-","-","0","1","0"]]]},{"n":84,"t":104.1259,"end":105.3504,"ch":"Db","shape":"C","tag":"","events":[[0,["-","3","-","-","-","-"]],[2,["-","-","2","0","1","-"]],[3,["-","-","-","0","1","0"]],[5,["-","-","-","0","1","0"]]]},{"n":85,"t":105.3504,"end":106.5748,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","4","4","3","2"]],[3,["-","-","-","4","3","2"]],[4,["2","-","-","-","-","-"]],[5,["-","-","-","4","3","2"]]]},{"n":86,"t":106.5748,"end":107.7992,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","-","-","-","-"]],[2,["2","-","-","-","-","-"]],[3,["-","-","-","4","3","2"]],[4,["-","-","0","-","-","-"]],[5,["-","3","-","-","-","-"]]]},{"n":87,"t":107.7992,"end":109.0237,"ch":"C7","shape":"B7","tag":"Major third","events":[[0,["-","2","1","2","0","2"]]]},{"n":88,"t":109.0237,"end":110.2481,"ch":"C7","shape":"B7","tag":"Walk down","events":[[0,["-","2","-","-","-","-"]],[1,["-","3","-","-","-","-"]],[2,["-","2","-","-","-","-"]],[3,["-","0","-","-","-","-"]],[4,["3","-","-","-","-","-"]],[5,["2","-","-","-","-","-"]]]},{"n":89,"t":110.2481,"end":111.4725,"ch":"Fm","shape":"Em","tag":"Light brushes","events":[[0,["-","-","4","-","-","-"]],[1,["-","-","-","0","-","-"]],[2,["-","-","4","-","-","-"]],[3,["-","-","-","0","0","0"]],[4,["-","-","4","-","-","-"]],[5,["-","-","-","0","0","0"]]]},{"n":90,"t":111.4725,"end":112.6969,"ch":"Fm","shape":"Em","tag":"Light brushes","events":[[0,["-","-","4","-","-","-"]],[1,["-","-","-","0","-","-"]],[2,["-","-","4","-","-","-"]],[3,["-","-","-","0","0","0"]],[4,["-","-","4","-","-","-"]],[5,["-","-","-","0","0","0"]]]},{"n":91,"t":112.6969,"end":113.9214,"ch":"Fm","shape":"Em","tag":"Light brushes","events":[[0,["-","-","4","-","-","-"]],[1,["-","-","-","0","-","-"]],[2,["-","-","4","-","-","-"]],[3,["-","-","-","0","0","0"]],[4,["-","-","4","-","-","-"]],[5,["-","-","-","0","0","0"]]]},{"n":92,"t":113.9214,"end":115.1458,"ch":"Fm","shape":"Em","tag":"Quick change","events":[[0,["-","-","-","2","-","-"]],[2,["-","-","-","2","-","-"]],[2.5,["-","-","-","-","0","-"]],[5,["-","-","-","0","-","-"]]]},{"n":93,"t":115.1458,"end":116.3702,"ch":"Cm","shape":"Bm","tag":"Light brushes","events":[[0,["-","-","4","-","-","-"]],[1,["-","-","-","0","-","-"]],[2,["-","-","4","-","-","-"]],[3,["-","-","-","0","3","-"]],[4,["-","-","4","-","-","-"]],[5,["-","-","-","0","3","-"]]]},{"n":94,"t":116.3702,"end":117.5946,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","-","4","-","-","-"]],[1,["-","-","-","0","-","-"]],[2,["-","-","4","-","-","-"]],[3,["-","-","-","0","-","-"]],[4,["-","-","4","-","-","-"]],[5,["-","-","-","0","-","-"]]]},{"n":95,"t":117.5946,"end":118.8191,"ch":"Cm","shape":"Bm","tag":"Light brushes","events":[[0,["-","-","4","-","-","-"]],[1,["-","-","-","0","-","-"]],[2,["-","-","4","-","-","-"]],[3,["-","-","-","0","3","-"]],[4,["-","-","4","-","-","-"]],[5,["-","-","-","0","3","-"]]]},{"n":96,"t":118.8191,"end":120.0435,"ch":"Cm","shape":"Bm","tag":"Shift up next","events":[[0,["-","-","-","2","-","-"]],[2,["-","-","-","2","-","-"]],[2.5,["-","-","-","-","0","-"]],[4,["-","-","-","3","-","-"]],[5,["-","-","-","2","-","-"]]]},{"n":97,"t":120.0435,"end":121.2679,"ch":"Bbm","shape":"Am","tag":"","events":[[0,["-","-","-","-","7","5"]],[1,["-","-","-","-","8","7"]],[2,["-","-","-","-","7","5"]],[3,["-","-","-","-","8","7"]],[4,["-","-","-","-","7","5"]],[5,["-","-","-","-","8","7"]]]},{"n":98,"t":121.2679,"end":122.4924,"ch":"Bbm","shape":"Am","tag":"","events":[[0,["-","-","-","-","7","5"]],[1,["-","-","-","-","8","7"]],[2,["-","-","-","-","7","5"]],[3,["-","-","-","-","8","7"]],[4,["-","-","-","-","7","5"]],[5,["-","-","-","-","8","7"]]]},{"n":99,"t":122.4924,"end":123.7168,"ch":"Db","shape":"C","tag":"","events":[[0,["-","-","-","-","7","5"]],[1,["-","-","-","-","8","7"]],[2,["-","-","-","-","7","5"]],[3,["-","-","-","-","8","7"]],[4,["-","-","-","-","7","5"]],[5,["-","-","-","-","8","7"]]]},{"n":100,"t":123.7168,"end":124.9412,"ch":"Db","shape":"C","tag":"Quick slide","events":[[0,["-","-","-","-","10","8"]],[2,["-","-","-","-","10","8"]],[2.5,["-","-","-","-","12","10"]],[5,["-","-","-","-","10","8"]]]},{"n":101,"t":124.9412,"end":126.1656,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","-","-","-","7","5"]],[1,["-","-","-","-","8","7"]],[2,["-","-","-","-","7","5"]],[3,["-","-","-","-","8","7"]],[4,["-","-","-","-","7","5"]],[5,["-","-","-","-","8","7"]]]},{"n":102,"t":126.1656,"end":127.3901,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","-","-","-","7","5"]],[1,["-","-","-","-","8","7"]],[2,["-","-","-","-","7","5"]],[3,["-","-","-","-","8","7"]],[4,["-","-","-","-","7","5"]],[5,["-","-","-","-","8","7"]]]},{"n":103,"t":127.3901,"end":128.6145,"ch":"C7","shape":"B7","tag":"Let ring","events":[[0,["-","2","1","2","4","2"]]]},{"n":104,"t":128.6145,"end":129.8389,"ch":"N.C.","shape":"","tag":"Cut for pickup","events":[]},{"n":105,"t":129.8389,"end":131.0632,"ch":"Fm","shape":"Em","tag":"Short","events":[[0,["0","2","2","0","0","0"]],[3,["-","-","-","x","x","x"]]]},{"n":106,"t":131.0632,"end":132.2875,"ch":"Fm","shape":"Em","tag":"","events":[[0,["0","-","-","-","-","-"]],[4,["-","2","-","-","-","-"]]]},{"n":107,"t":132.2875,"end":133.5119,"ch":"Fm","shape":"Em","tag":"","events":[[0,["0","2","2","0","0","0"]],[3,["-","-","-","x","x","x"]]]},{"n":108,"t":133.5119,"end":134.7362,"ch":"Fm","shape":"Em","tag":"","events":[[0,["-","-","-","x","x","x"]],[4,["3","-","-","-","-","-"]],[5,["-","0","-","-","-","-"]]]},{"n":109,"t":134.7362,"end":135.9605,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","4","4","3","2"]],[3,["-","-","-","x","x","x"]]]},{"n":110,"t":135.9605,"end":137.1848,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","-","-","-","-"]],[4,["2","-","-","-","-","-"]]]},{"n":111,"t":137.1848,"end":138.4091,"ch":"C5","shape":"B5","tag":"Open fifth","events":[[0,["-","2","4","4","-","-"]]]},{"n":112,"t":138.4091,"end":139.6334,"ch":"N.C.","shape":"","tag":"Brief stop","events":[]},{"n":113,"t":139.6334,"end":140.8578,"ch":"Bbm","shape":"Am","tag":"","events":[[0,["-","0","2","2","1","0"]],[3,["-","-","-","x","x","x"]]]},{"n":114,"t":140.8578,"end":142.0821,"ch":"Bbm","shape":"Am","tag":"","events":[[0,["-","-","-","x","x","x"]],[2,["-","-","2","2","1","-"]],[3,["-","-","-","2","1","0"]],[4,["-","2","-","-","-","-"]]]},{"n":115,"t":142.0821,"end":143.3064,"ch":"Db","shape":"C","tag":"","events":[[0,["-","3","2","0","1","0"]],[3,["-","-","-","x","x","x"]]]},{"n":116,"t":143.3064,"end":144.5307,"ch":"N.C.","shape":"","tag":"Leave space","events":[]},{"n":117,"t":144.5307,"end":145.755,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","4","4","3","2"]],[3,["-","-","-","x","x","x"]]]},{"n":118,"t":145.755,"end":146.9793,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","-","-","x","x","x"]],[2,["2","-","-","-","-","-"]],[4,["-","-","0","-","-","-"]],[5,["-","3","-","-","-","-"]]]},{"n":119,"t":146.9793,"end":148.2036,"ch":"C5","shape":"B5","tag":"Let ring","events":[[0,["-","2","4","4","-","-"]]]},{"n":120,"t":148.2036,"end":149.428,"ch":"C5","shape":"B5","tag":"Hold","events":[]},{"n":121,"t":149.428,"end":150.6523,"ch":"Fm","shape":"Em","tag":"","events":[[0,["0","2","2","0","0","0"]],[3,["-","-","-","x","x","x"]]]},{"n":122,"t":150.6523,"end":151.8766,"ch":"Fm","shape":"Em","tag":"","events":[[0,["0","-","-","-","-","-"]],[3,["-","-","-","0","0","0"]],[5,["-","-","-","0","0","0"]]]},{"n":123,"t":151.8766,"end":153.1009,"ch":"Fm","shape":"Em","tag":"","events":[[0,["0","2","2","0","0","0"]],[3,["-","-","-","0","0","0"]],[5,["-","-","-","0","0","0"]]]},{"n":124,"t":153.1009,"end":154.3252,"ch":"Fm","shape":"Em","tag":"Bass climb","events":[[0,["0","-","-","-","-","-"]],[1,["2","-","-","-","-","-"]],[2,["3","-","-","-","-","-"]],[3,["-","0","-","-","-","-"]],[5,["-","3","-","-","-","-"]]]},{"n":125,"t":154.3252,"end":155.5495,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","4","4","3","2"]],[3,["-","-","-","x","x","x"]]]},{"n":126,"t":155.5495,"end":156.7738,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","-","-","-","-"]],[2,["2","-","-","-","-","-"]],[3,["-","-","-","4","3","2"]],[4,["-","-","0","-","-","-"]],[5,["-","3","-","-","-","-"]]]},{"n":127,"t":156.7738,"end":157.9982,"ch":"C5","shape":"B5","tag":"","events":[[0,["-","2","4","4","-","-"]],[3,["-","-","4","4","-","-"]],[5,["-","-","4","4","-","-"]]]},{"n":128,"t":157.9982,"end":159.2225,"ch":"C5","shape":"B5","tag":"","events":[[0,["-","2","-","-","-","-"]],[3,["-","-","4","4","-","-"]],[5,["-","-","4","4","-","-"]]]},{"n":129,"t":159.2225,"end":160.4468,"ch":"Bbm","shape":"Am","tag":"","events":[[0,["-","-","-","-","7","5"]],[1,["-","-","-","-","8","7"]],[2,["-","-","-","-","7","5"]],[3,["-","-","-","-","8","7"]],[4,["-","-","-","-","7","5"]],[5,["-","-","-","-","8","7"]]]},{"n":130,"t":160.4468,"end":161.6711,"ch":"Bbm","shape":"Am","tag":"","events":[[0,["-","-","-","-","7","5"]],[1,["-","-","-","-","8","7"]],[2,["-","-","-","-","7","5"]],[3,["-","-","-","-","8","7"]],[4,["-","-","-","-","7","5"]],[5,["-","-","-","-","8","7"]]]},{"n":131,"t":161.6711,"end":162.8954,"ch":"Db","shape":"C","tag":"","events":[[0,["-","-","-","-","7","5"]],[1,["-","-","-","-","8","7"]],[2,["-","-","-","-","7","5"]],[3,["-","-","-","-","8","7"]],[4,["-","-","-","-","7","5"]],[5,["-","-","-","-","8","7"]]]},{"n":132,"t":162.8954,"end":164.1197,"ch":"Db","shape":"C","tag":"","events":[[0,["-","-","-","-","7","5"]],[1,["-","-","-","-","8","7"]],[2,["-","-","-","-","7","5"]],[3,["-","-","-","-","8","7"]],[4,["-","-","-","-","7","5"]],[5,["-","-","-","-","8","7"]]]},{"n":133,"t":164.1197,"end":165.344,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","-","-","-","7","5"]],[1,["-","-","-","-","8","7"]],[2,["-","-","-","-","7","5"]],[3,["-","-","-","-","8","7"]],[4,["-","-","-","-","7","5"]],[5,["-","-","-","-","8","7"]]]},{"n":134,"t":165.344,"end":166.5684,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","-","-","-","7","5"]],[1,["-","-","-","-","8","7"]],[2,["-","-","-","-","7","5"]],[3,["-","-","-","-","8","7"]],[4,["-","-","-","-","7","5"]],[5,["-","-","-","-","8","7"]]]},{"n":135,"t":166.5684,"end":167.7927,"ch":"C5","shape":"B5","tag":"","events":[[0,["-","-","-","-","7","5"]],[1,["-","-","-","-","8","7"]],[2,["-","-","-","-","7","5"]],[3,["-","-","-","-","8","7"]],[4,["-","-","-","-","7","5"]],[5,["-","-","-","-","8","7"]]]},{"n":136,"t":167.7927,"end":169.017,"ch":"C5","shape":"B5","tag":"Sustain","events":[[0,["-","-","-","-","7","5"]],[1,["-","-","-","-","8","7"]],[2,["-","-","-","-","7","7"]]]},{"n":137,"t":169.017,"end":170.2413,"ch":"Fm","shape":"Em","tag":"Strong entry","events":[[0,["0","2","2","0","0","0"]],[3,["-","-","-","0","0","0"]],[4,["-","2","-","-","-","-"]],[5,["-","-","-","0","0","0"]]]},{"n":138,"t":170.2413,"end":171.4656,"ch":"Fm","shape":"Em","tag":"","events":[[0,["0","-","-","-","-","-"]],[2,["-","-","-","x","x","x"]],[3,["-","-","-","0","0","0"]],[5,["-","-","-","0","0","0"]]]},{"n":139,"t":171.4656,"end":172.6899,"ch":"Fm","shape":"Em","tag":"","events":[[0,["0","-","-","-","-","-"]],[3,["-","-","-","0","0","0"]],[4,["-","2","-","-","-","-"]],[5,["-","-","-","0","0","0"]]]},{"n":140,"t":172.6899,"end":173.9143,"ch":"Fm","shape":"Em","tag":"Bass climb","events":[[0,["0","-","-","-","-","-"]],[1,["2","-","-","-","-","-"]],[2,["3","-","-","-","-","-"]],[3,["-","0","-","-","-","-"]],[5,["-","3","-","-","-","-"]]]},{"n":141,"t":173.9143,"end":175.1386,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","4","4","3","2"]],[3,["-","-","-","4","3","2"]],[4,["2","-","-","-","-","-"]],[5,["-","-","-","4","3","2"]]]},{"n":142,"t":175.1386,"end":176.3629,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","-","-","-","-"]],[2,["2","-","-","-","-","-"]],[3,["-","-","-","4","3","2"]],[4,["-","-","0","-","-","-"]],[5,["-","3","-","-","-","-"]]]},{"n":143,"t":176.3629,"end":177.5872,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","-","-","-","-"]],[3,["-","-","-","4","3","2"]],[4,["2","-","-","-","-","-"]],[5,["-","-","-","4","3","2"]]]},{"n":144,"t":177.5872,"end":178.8115,"ch":"Cm","shape":"Bm","tag":"Climb","events":[[0,["-","2","-","-","-","-"]],[1,["-","3","-","-","-","-"]],[2,["-","-","0","-","-","-"]],[3,["-","-","2","-","-","-"]],[4,["-","-","4","-","-","-"]],[5,["-","-","-","2","-","-"]]]},{"n":145,"t":178.8115,"end":180.036,"ch":"Bbm","shape":"Am","tag":"","events":[[0,["-","0","2","2","1","0"]],[3,["-","-","-","2","1","0"]],[5,["-","-","-","2","1","0"]]]},{"n":146,"t":180.036,"end":181.2606,"ch":"Bbm","shape":"Am","tag":"","events":[[0,["-","0","-","-","-","-"]],[3,["-","-","-","2","1","0"]],[4,["-","0","-","-","-","-"]],[5,["-","2","-","-","-","-"]]]},{"n":147,"t":181.2606,"end":182.4851,"ch":"Db","shape":"C","tag":"","events":[[0,["-","3","2","0","1","0"]],[3,["-","-","-","0","1","0"]],[4,["3","-","-","-","-","-"]],[5,["-","-","-","0","1","0"]]]},{"n":148,"t":182.4851,"end":183.7096,"ch":"Db","shape":"C","tag":"","events":[[0,["-","3","-","-","-","-"]],[3,["-","-","-","0","1","0"]],[5,["-","-","-","x","x","x"]]]},{"n":149,"t":183.7096,"end":184.9342,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","4","4","3","2"]],[3,["-","-","-","4","3","2"]],[4,["2","-","-","-","-","-"]],[5,["-","-","-","4","3","2"]]]},{"n":150,"t":184.9342,"end":186.1587,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","-","-","-","-"]],[2,["2","-","-","-","-","-"]],[3,["-","-","-","4","3","2"]],[4,["-","-","0","-","-","-"]],[5,["-","3","-","-","-","-"]]]},{"n":151,"t":186.1587,"end":187.3832,"ch":"Cm7","shape":"Bm7","tag":"Keep it minor","events":[[0,["-","2","0","2","0","2"]]]},{"n":152,"t":187.3832,"end":188.6077,"ch":"Cm7","shape":"Bm7","tag":"Hold","events":[]},{"n":153,"t":188.6077,"end":189.8323,"ch":"Fm","shape":"Em","tag":"Soft roll","events":[[0,["0","2","2","0","0","0"]]]},{"n":154,"t":189.8323,"end":191.0568,"ch":"Fm","shape":"Em","tag":"Fade","events":[]},{"n":155,"t":191.0568,"end":192.2813,"ch":"N.C.","shape":"","tag":"Rest","events":[]},{"n":156,"t":192.2813,"end":193.5058,"ch":"N.C.","shape":"","tag":"Rest","events":[]},{"n":157,"t":193.5058,"end":194.7304,"ch":"Cm","shape":"Bm","tag":"Let ring","events":[[0,["-","2","4","4","3","2"]]]},{"n":158,"t":194.7304,"end":195.9549,"ch":"Cm","shape":"Bm","tag":"Hold","events":[]},{"n":159,"t":195.9549,"end":197.1794,"ch":"Cm","shape":"Bm","tag":"Hold","events":[]},{"n":160,"t":197.1794,"end":198.404,"ch":"Cm","shape":"Bm","tag":"Pickup","events":[[3,["-","-","-","0","-","-"]],[4,["-","-","-","2","-","-"]],[5,["-","-","-","-","0","-"]]]},{"n":161,"t":198.404,"end":199.6285,"ch":"Bbm","shape":"Am","tag":"Let ring","events":[[0,["-","0","2","2","1","0"]]]},{"n":162,"t":199.6285,"end":200.853,"ch":"Bbm","shape":"Am","tag":"Hold","events":[]},{"n":163,"t":200.853,"end":202.0775,"ch":"Db","shape":"C","tag":"Let ring","events":[[0,["-","3","2","0","1","0"]]]},{"n":164,"t":202.0775,"end":203.3021,"ch":"Db","shape":"C","tag":"Pickup","events":[[3,["-","-","-","0","-","-"]],[4,["-","-","-","2","-","-"]],[5,["-","-","-","-","0","-"]]]},{"n":165,"t":203.3021,"end":204.5266,"ch":"Cm7","shape":"Bm7","tag":"Let ring","events":[[0,["-","2","0","2","0","2"]]]},{"n":166,"t":204.5266,"end":205.7511,"ch":"Cm7","shape":"Bm7","tag":"Cut at barline","events":[]},{"n":167,"t":205.7511,"end":206.9757,"ch":"N.C.","shape":"","tag":"Voice alone","events":[]},{"n":168,"t":206.9757,"end":208.2002,"ch":"N.C.","shape":"","tag":"Rest","events":[]},{"n":169,"t":208.2002,"end":209.4247,"ch":"Fm","shape":"Em","tag":"Damp halfway","events":[[0,["0","2","2","0","0","0"]],[3,["-","-","-","x","x","x"]]]},{"n":170,"t":209.4247,"end":210.6492,"ch":"Fm","shape":"Em","tag":"","events":[[0,["0","-","-","-","-","-"]],[4,["-","2","-","-","-","-"]]]},{"n":171,"t":210.6492,"end":211.8738,"ch":"Fm","shape":"Em","tag":"","events":[[0,["0","-","-","-","-","-"]],[3,["-","-","-","0","0","0"]]]},{"n":172,"t":211.8738,"end":213.0983,"ch":"Fm","shape":"Em","tag":"","events":[[0,["0","-","-","-","-","-"]],[4,["-","2","-","-","-","-"]]]},{"n":173,"t":213.0983,"end":214.3228,"ch":"Cm","shape":"Bm","tag":"Damp halfway","events":[[0,["-","2","4","4","3","2"]],[3,["-","-","-","x","x","x"]]]},{"n":174,"t":214.3228,"end":215.5474,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","-","-","-","-"]],[4,["2","-","-","-","-","-"]]]},{"n":175,"t":215.5474,"end":216.7719,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","-","-","-","-"]],[3,["-","-","-","4","3","2"]],[5,["-","-","-","4","3","2"]]]},{"n":176,"t":216.7719,"end":217.9964,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","-","-","-","-"]],[4,["2","-","-","-","-","-"]],[5,["3","-","-","-","-","-"]]]},{"n":177,"t":217.9964,"end":219.2209,"ch":"Bbm","shape":"Am","tag":"","events":[[0,["-","0","-","-","-","-"]],[3,["-","-","-","2","1","0"]],[5,["-","-","-","2","1","0"]]]},{"n":178,"t":219.2209,"end":220.4455,"ch":"Bbm","shape":"Am","tag":"","events":[[0,["-","0","-","-","-","-"]],[3,["-","-","-","2","1","0"]],[4,["-","0","-","-","-","-"]],[5,["-","2","-","-","-","-"]]]},{"n":179,"t":220.4455,"end":221.67,"ch":"Db","shape":"C","tag":"","events":[[0,["-","3","-","-","-","-"]],[3,["-","-","-","0","1","0"]]]},{"n":180,"t":221.67,"end":222.8945,"ch":"Db","shape":"C","tag":"","events":[[0,["-","3","-","-","-","-"]],[3,["-","-","-","0","1","0"]],[5,["-","-","-","0","1","0"]]]},{"n":181,"t":222.8945,"end":224.1191,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","4","4","3","2"]],[3,["-","-","-","x","x","x"]]]},{"n":182,"t":224.1191,"end":225.3436,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","-","-","x","x","x"]],[2,["2","-","-","-","-","-"]],[4,["-","-","0","-","-","-"]],[5,["-","3","-","-","-","-"]]]},{"n":183,"t":225.3436,"end":226.5681,"ch":"Cm7","shape":"Bm7","tag":"","events":[[0,["-","2","0","2","0","2"]],[3,["-","-","-","2","0","2"]],[5,["-","-","-","2","0","2"]]]},{"n":184,"t":226.5681,"end":227.7926,"ch":"Cm7","shape":"Bm7","tag":"Walk down","events":[[0,["-","2","-","-","-","-"]],[1,["-","3","-","-","-","-"]],[2,["-","2","-","-","-","-"]],[3,["-","0","-","-","-","-"]],[4,["3","-","-","-","-","-"]],[5,["2","-","-","-","-","-"]]]},{"n":185,"t":227.7926,"end":229.0172,"ch":"Fm","shape":"Em","tag":"","events":[[0,["0","2","2","0","0","0"]],[3,["-","-","-","0","0","0"]],[4,["-","2","-","-","-","-"]],[5,["-","-","-","0","0","0"]]]},{"n":186,"t":229.0172,"end":230.2417,"ch":"Fm","shape":"Em","tag":"","events":[[0,["0","-","-","-","-","-"]],[2,["-","-","-","x","x","x"]],[3,["-","-","-","0","0","0"]],[5,["-","-","-","0","0","0"]]]},{"n":187,"t":230.2417,"end":231.4662,"ch":"Fm","shape":"Em","tag":"","events":[[0,["0","-","-","-","-","-"]],[2,["-","-","2","0","0","-"]],[3,["-","-","-","0","0","0"]],[4,["-","2","-","-","-","-"]],[5,["-","-","-","0","0","0"]]]},{"n":188,"t":231.4662,"end":232.6908,"ch":"Fm","shape":"Em","tag":"Bass climb","events":[[0,["0","-","-","-","-","-"]],[1,["2","-","-","-","-","-"]],[2,["3","-","-","-","-","-"]],[3,["-","0","-","-","-","-"]],[5,["-","3","-","-","-","-"]]]},{"n":189,"t":232.6908,"end":233.9153,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","4","4","3","2"]],[3,["-","-","-","4","3","2"]],[5,["-","-","-","4","3","2"]]]},{"n":190,"t":233.9153,"end":235.1398,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","-","-","-","-"]],[2,["2","-","-","-","-","-"]],[3,["-","-","-","4","3","2"]],[4,["-","-","0","-","-","-"]],[5,["-","3","-","-","-","-"]]]},{"n":191,"t":235.1398,"end":236.3643,"ch":"C5","shape":"B5","tag":"","events":[[0,["-","2","4","4","-","-"]],[3,["-","-","4","4","-","-"]],[5,["-","-","4","4","-","-"]]]},{"n":192,"t":236.3643,"end":237.5889,"ch":"C5","shape":"B5","tag":"Walk down","events":[[0,["-","2","-","-","-","-"]],[1,["-","3","-","-","-","-"]],[2,["-","2","-","-","-","-"]],[3,["-","0","-","-","-","-"]],[4,["3","-","-","-","-","-"]],[5,["2","-","-","-","-","-"]]]},{"n":193,"t":237.5889,"end":238.8134,"ch":"Bbm","shape":"Am","tag":"Let ring","events":[[0,["-","0","2","2","1","0"]]]},{"n":194,"t":238.8134,"end":240.0379,"ch":"Bbm","shape":"Am","tag":"Fade","events":[]},{"n":195,"t":240.0379,"end":241.2625,"ch":"N.C.","shape":"","tag":"Voice alone","events":[]},{"n":196,"t":241.2625,"end":242.487,"ch":"N.C.","shape":"","tag":"Rest","events":[]},{"n":197,"t":242.487,"end":243.7114,"ch":"Fm","shape":"Em","tag":"Strong entry","events":[[0,["0","2","2","0","0","0"]],[3,["-","-","-","0","0","0"]],[4,["-","2","-","-","-","-"]],[5,["-","-","-","0","0","0"]]]},{"n":198,"t":243.7114,"end":244.9358,"ch":"Fm","shape":"Em","tag":"","events":[[0,["0","-","-","-","-","-"]],[2,["-","-","-","x","x","x"]],[3,["-","-","-","0","0","0"]],[5,["-","-","-","0","0","0"]]]},{"n":199,"t":244.9358,"end":246.1602,"ch":"Fm","shape":"Em","tag":"","events":[[0,["0","-","-","-","-","-"]],[2,["-","-","2","0","0","-"]],[3,["-","-","-","0","0","0"]],[4,["-","2","-","-","-","-"]],[5,["-","-","-","0","0","0"]]]},{"n":200,"t":246.1602,"end":247.3846,"ch":"Fm","shape":"Em","tag":"Bass climb","events":[[0,["0","-","-","-","-","-"]],[1,["2","-","-","-","-","-"]],[2,["3","-","-","-","-","-"]],[3,["-","0","-","-","-","-"]],[5,["-","3","-","-","-","-"]]]},{"n":201,"t":247.3846,"end":248.609,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","4","4","3","2"]],[3,["-","-","-","4","3","2"]],[4,["2","-","-","-","-","-"]],[5,["-","-","-","4","3","2"]]]},{"n":202,"t":248.609,"end":249.8334,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","-","-","-","-"]],[2,["2","-","-","-","-","-"]],[3,["-","-","-","4","3","2"]],[4,["-","-","0","-","-","-"]],[5,["-","3","-","-","-","-"]]]},{"n":203,"t":249.8334,"end":251.0578,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","-","-","-","-"]],[2,["-","-","4","4","3","-"]],[3,["-","-","-","4","3","2"]],[4,["2","-","-","-","-","-"]],[5,["-","-","-","4","3","2"]]]},{"n":204,"t":251.0578,"end":252.2822,"ch":"Cm","shape":"Bm","tag":"Climb","events":[[0,["-","2","-","-","-","-"]],[1,["-","3","-","-","-","-"]],[2,["-","-","0","-","-","-"]],[3,["-","-","2","-","-","-"]],[4,["-","-","4","-","-","-"]],[5,["-","-","-","2","-","-"]]]},{"n":205,"t":252.2822,"end":253.5067,"ch":"Bbm","shape":"Am","tag":"","events":[[0,["-","0","2","2","1","0"]],[3,["-","-","-","2","1","0"]],[5,["-","-","-","2","1","0"]]]},{"n":206,"t":253.5067,"end":254.7311,"ch":"Bbm","shape":"Am","tag":"","events":[[0,["-","0","-","-","-","-"]],[3,["-","-","-","2","1","0"]],[4,["-","0","-","-","-","-"]],[5,["-","2","-","-","-","-"]]]},{"n":207,"t":254.7311,"end":255.9555,"ch":"Db","shape":"C","tag":"","events":[[0,["-","3","2","0","1","0"]],[3,["-","-","-","0","1","0"]],[4,["3","-","-","-","-","-"]],[5,["-","-","-","0","1","0"]]]},{"n":208,"t":255.9555,"end":257.1799,"ch":"Db","shape":"C","tag":"","events":[[0,["-","3","-","-","-","-"]],[2,["-","-","2","0","1","-"]],[3,["-","-","-","0","1","0"]],[5,["-","-","-","0","1","0"]]]},{"n":209,"t":257.1799,"end":258.4043,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","4","4","3","2"]],[3,["-","-","-","4","3","2"]],[4,["2","-","-","-","-","-"]],[5,["-","-","-","4","3","2"]]]},{"n":210,"t":258.4043,"end":259.6287,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","-","-","-","-"]],[2,["2","-","-","-","-","-"]],[3,["-","-","-","4","3","2"]],[4,["-","-","0","-","-","-"]],[5,["-","3","-","-","-","-"]]]},{"n":211,"t":259.6287,"end":260.8531,"ch":"C7","shape":"B7","tag":"Accent","events":[[0,["-","2","1","2","0","2"]]]},{"n":212,"t":260.8531,"end":262.0775,"ch":"N.C.","shape":"","tag":"Cut for the voice","events":[]},{"n":213,"t":262.0775,"end":263.3019,"ch":"Fm","shape":"Em","tag":"Light brushes","events":[[0,["-","-","4","-","-","-"]],[1,["-","-","-","0","-","-"]],[2,["-","-","4","-","-","-"]],[3,["-","-","-","0","0","0"]],[4,["-","-","4","-","-","-"]],[5,["-","-","-","0","0","0"]]]},{"n":214,"t":263.3019,"end":264.5263,"ch":"Fm","shape":"Em","tag":"","events":[[0,["0","-","-","-","-","-"]],[2,["-","-","-","x","x","x"]],[3,["-","-","-","0","0","0"]],[5,["-","-","-","0","0","0"]]]},{"n":215,"t":264.5263,"end":265.7507,"ch":"Fm","shape":"Em","tag":"Light brushes","events":[[0,["-","-","4","-","-","-"]],[1,["-","-","-","0","-","-"]],[2,["-","-","4","-","-","-"]],[3,["-","-","-","0","0","0"]],[4,["-","-","4","-","-","-"]],[5,["-","-","-","0","0","0"]]]},{"n":216,"t":265.7507,"end":266.9752,"ch":"Fm","shape":"Em","tag":"Bass climb","events":[[0,["0","-","-","-","-","-"]],[1,["2","-","-","-","-","-"]],[2,["3","-","-","-","-","-"]],[3,["-","0","-","-","-","-"]],[5,["-","3","-","-","-","-"]]]},{"n":217,"t":266.9752,"end":268.1996,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","4","4","3","2"]],[3,["-","-","-","4","3","2"]],[4,["2","-","-","-","-","-"]],[5,["-","-","-","4","3","2"]]]},{"n":218,"t":268.1996,"end":269.424,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","-","-","-","-"]],[2,["2","-","-","-","-","-"]],[3,["-","-","-","4","3","2"]],[4,["-","-","0","-","-","-"]],[5,["-","3","-","-","-","-"]]]},{"n":219,"t":269.424,"end":270.6484,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","-","-","-","-"]],[3,["-","-","-","4","3","2"]],[4,["2","-","-","-","-","-"]],[5,["-","-","-","4","3","2"]]]},{"n":220,"t":270.6484,"end":271.8728,"ch":"Cm","shape":"Bm","tag":"Climb","events":[[0,["-","2","-","-","-","-"]],[1,["-","3","-","-","-","-"]],[2,["-","-","0","-","-","-"]],[3,["-","-","2","-","-","-"]],[4,["-","-","4","-","-","-"]],[5,["-","-","-","2","-","-"]]]},{"n":221,"t":271.8728,"end":273.0972,"ch":"Bbm","shape":"Am","tag":"","events":[[0,["-","0","2","2","1","0"]],[3,["-","-","-","2","1","0"]],[5,["-","-","-","2","1","0"]]]},{"n":222,"t":273.0972,"end":274.3216,"ch":"Bbm","shape":"Am","tag":"","events":[[0,["-","0","-","-","-","-"]],[3,["-","-","-","2","1","0"]],[4,["-","0","-","-","-","-"]],[5,["-","2","-","-","-","-"]]]},{"n":223,"t":274.3216,"end":275.546,"ch":"Db","shape":"C","tag":"","events":[[0,["-","3","2","0","1","0"]],[3,["-","-","-","0","1","0"]],[4,["3","-","-","-","-","-"]],[5,["-","-","-","0","1","0"]]]},{"n":224,"t":275.546,"end":276.7704,"ch":"Db","shape":"C","tag":"","events":[[0,["-","3","-","-","-","-"]],[3,["-","-","-","0","1","0"]],[5,["-","-","-","0","1","0"]]]},{"n":225,"t":276.7704,"end":277.9948,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","4","4","3","2"]],[3,["-","-","-","4","3","2"]],[4,["2","-","-","-","-","-"]],[5,["-","-","-","4","3","2"]]]},{"n":226,"t":277.9948,"end":279.2192,"ch":"Cm","shape":"Bm","tag":"","events":[[0,["-","2","-","-","-","-"]],[2,["2","-","-","-","-","-"]],[3,["-","-","-","4","3","2"]],[4,["-","-","0","-","-","-"]],[5,["-","3","-","-","-","-"]]]},{"n":227,"t":279.2192,"end":280.4436,"ch":"Cm7","shape":"Bm7","tag":"Stop at barline","events":[[0,["-","2","4","2","0","-"]]]},{"n":228,"t":280.4436,"end":281.6681,"ch":"N.C.","shape":"","tag":"Drum break","events":[]},{"n":229,"t":281.6681,"end":282.8925,"ch":"N.C.","shape":"","tag":"Voice alone","events":[]},{"n":230,"t":282.8925,"end":284.1169,"ch":"Fm","shape":"Em","tag":"Let bass ring","events":[[0,["0","-","-","-","-","-"]],[1,["-","-","-","0","-","-"]],[2,["-","-","4","-","-","-"]],[3,["-","-","-","0","-","-"]],[4,["-","-","4","-","-","-"]],[5,["-","-","-","0","-","-"]]]},{"n":231,"t":284.1169,"end":285.3413,"ch":"Fm","shape":"Em","tag":"Keep G open","events":[[0,["-","-","7","-","-","-"]],[1,["-","-","-","0","-","-"]],[2,["-","-","7","-","-","-"]],[3,["-","-","-","0","-","-"]],[4,["-","-","7","-","-","-"]],[5,["-","-","-","0","-","-"]]]},{"n":232,"t":285.3413,"end":286.5657,"ch":"Fm","shape":"Em","tag":"","events":[[0,["-","-","-","-","0","-"]],[1,["-","-","-","0","-","-"]],[2,["-","-","-","-","0","-"]],[3,["-","-","-","0","-","-"]],[4,["-","-","-","-","0","-"]],[5,["-","-","-","0","-","-"]]]},{"n":233,"t":286.5657,"end":287.7901,"ch":"Fm7","shape":"Em7","tag":"Stop at roll","events":[[0,["-","-","-","-","3","-"]],[1,["-","-","-","0","-","-"]],[2,["-","-","-","-","3","-"]],[3,["-","-","-","0","-","-"]]]},{"n":234,"t":287.7901,"end":294.88,"ch":"N.C.","shape":"","tag":"Drum hit and decay","events":[]}]}</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const {title,bars,sections,source}=JSON.parse(el('data').textContent);
+const audio=el('audio'), part=el('part'), timeline=el('timeline');
+const buttons=[], heads=[], cursor=[], owners=[];
+const slots=['1','&','2','&','3','&'], pairs=['e','B','G','D','A','E'];
+const toTime=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const cueTime=t=>toTime(Math.round(t*10)/10)+'.'+(Math.round(t*10)%10);
+const node=(kind,cls,str)=>{
+  const a=document.createElement(kind);
+  if(cls) a.className=cls;
+  if(str!=null) a.textContent=str;
+  return a;
+};
+function svg(parent,name,attrs,content){
+  const s=document.createElementNS('http://www.w3.org/2000/svg',name);
+  for(const [k,v] of Object.entries(attrs)) s.setAttribute(k,v);
+  if(content!=null) s.textContent=content;
+  parent.appendChild(s);
+  return s;
+}
+for(let i=0;i<6;i++) for(const j of [0,3]){
+  svg(el('strings'),'path',{d:'M-5 '+(151+i*7+j)+' C176 '+(147-i*23+j)+' 225 '+(-106+i*40+j)+' 338 '+(29+i*14+j)+' S536 '+(180-i*14+j)+' 670 '+(-99+i*12+j)});
+}
+el('title').textContent=title;
+document.title=title+' · 12-string tab';
+el('source').textContent='Recording · '+source;
+const start=sections.map(s=>bars.findIndex(b=>b.n===s.bar));
+const left=36, dx=36.4, y=s=>34+s*16;
+let sheet,owner=-1;
+bars.forEach((b,i)=>{
+  if(i===start[owner+1]){
+    owner++;
+    const s=sections[owner], section=node('section','section'), head=node('div','heading');
+    const time=node('time','',cueTime(b.t));
+    head.append(time,node('h2','',s.name),node('p','hint',s.hint));
+    sheet=node('div','sheet');
+    section.append(head,sheet);
+    el('score').append(section);
+    heads.push(head);
+    part.add(new Option(cueTime(b.t)+'  ·  '+s.name,String(owner)));
+  }
+  owners.push(owner);
+  const button=node('button','bar'), label=node('div','bar-head');
+  button.dataset.bar=String(b.n);
+  button.title='Bar '+b.n+' · '+cueTime(b.t);
+  const shape=b.shape?b.shape+' shape':'';
+  label.append(node('span','bar-no',b.n),node('span','chord',b.ch),node('span','shape',shape));
+  button.append(label);
+  const tab=svg(button,'svg',{class:'tab',viewBox:'0 0 260 128','aria-hidden':true});
+  const g=svg(tab,'g',{class:'cursor'});
+  svg(g,'rect',{x:-8,y:19,width:16,height:106,rx:3,opacity:.14,stroke:'none'});
+  svg(g,'path',{d:'M-4 20H4L0 24Z M0 24V123', 'stroke-width':1.4});
+  cursor.push(g);
+  for(const step of [3,2]){
+    const markings=svg(tab,'g',{class:step===3?'six':'three'});
+    slots.forEach((v,n)=>{
+      const x=left+n*dx;
+      svg(markings,'text',{x,y:14,class:n%step?'beat':'beat down'},step===3?n+1:v);
+      if(n>0&&n%step===0) svg(markings,'line',{x1:x-dx/2,x2:x-dx/2,y1:6,y2:121,class:'divide'});
+    });
+  }
+  pairs.forEach((v,s)=>{
+    svg(tab,'text',{x:10,y:y(s)+4,class:'string'},v);
+    svg(tab,'line',{x1:20,x2:260,y1:y(s),y2:y(s),class:'line'});
+  });
+  let spoken=['Bar '+b.n,b.ch,shape,b.tag].filter(Boolean);
+  for(const [pos,frets] of b.events){
+    const names=[];
+    for(let s=0;s<6;s++){
+      const fret=frets[5-s];
+      if(fret===undefined||fret==null||fret==='-'||fret==='') continue;
+      const size=b.tag==='Quick slide'&&pos>=2&&pos<3?'font-size:13px;stroke-width:2.1px':'';
+      svg(tab,'text',{x:Math.min(250,left+dx*pos),y:y(s)+5,class:'fret',style:size},fret);
+      names.push('pair '+(s+1)+' '+(fret==='x'?'muted':'fret '+fret));
+    }
+    if(names.length) spoken.push('eighth '+(1+pos)+', '+names.join(', '));
+  }
+  button.setAttribute('aria-label',spoken.join('. '));
+  button.append(node('span','tag',b.tag||''));
+  button.addEventListener('click',()=>seek(b.t,false));
+  buttons.push(button);
+  sheet.append(button);
+});
+let active=-2, section=-1, follow=true, loop=false, anim=0, fileURL='', ready=false;
+let clock=0, duration=294.88;
+let ctx,clickOn=false,scheduled=new Map();
+function resetClicks(){
+  for(const osc of scheduled.values()){try{osc.stop()}catch{}}
+  scheduled.clear();
+}
+function beats(){
+  if(!clickOn||!ctx||audio.paused||audio.ended||audio.seeking||audio.readyState<2) return;
+  const t=audio.currentTime,rate=audio.playbackRate,step=el('meter').value==='6'?3:2;
+  const first=Math.max(0,indexAt(t-.035));
+  for(let i=first;i<Math.min(first+2,bars.length-1);i++){
+    if(loop&&owners[i]!==section) continue;
+    const b=bars[i],origin=b.n===1?2.44:b.n===5?7.33:b.t;
+    const end=b.n===4?7.33:b.end;
+    for(let n=0;n<6;n+=step){
+      const delay=(origin+n*(end-origin)/6-t)/rate;
+      const key=i*6+n;
+      if(delay<-.036||delay>.095||scheduled.has(key)) continue;
+      const osc=ctx.createOscillator(),gain=ctx.createGain(),when=ctx.currentTime+Math.max(.001,delay);
+      osc.frequency.value=n===0?1540:1020;
+      gain.gain.setValueAtTime(.0001,when);
+      gain.gain.exponentialRampToValueAtTime(n===0 ? .36 : .25,when+.001);
+      gain.gain.exponentialRampToValueAtTime(.0001,when+.032);
+      osc.connect(gain);gain.connect(ctx.destination);
+      scheduled.set(key,osc);
+      osc.onended=()=>{osc.disconnect();gain.disconnect()};
+      osc.start(when);osc.stop(when+.035);
+    }
+  }
+}
+el('clicker').onclick=async()=>{
+  if(!clickOn){
+    try{ctx??=new AudioContext();await ctx.resume()}
+    catch{showNotice('Beat click is unavailable in this browser. The count above the strings still follows the recording.');return}
+  }
+  clickOn=!clickOn;resetClicks();
+  el('clicker').setAttribute('aria-pressed',String(clickOn));
+  beats();
+};
+audio.addEventListener('playing',beats);
+audio.addEventListener('seeked',beats);
+audio.addEventListener('pause',resetClicks);
+audio.addEventListener('waiting',resetClicks);
+function indexAt(t){
+  let lo=0,hi=bars.length;
+  while(lo<hi){
+    const n=Math.floor((lo+hi)/2);
+    if(bars[n].t<=t+.001) lo=n+1;
+    else hi=n;
+  }
+  return lo-1;
+}
+function scrollToActive(force=false){
+  if(active<0){if(force) window.scrollTo(0,0);return;}
+  const box=buttons[active].getBoundingClientRect();
+  const top=el('deck').getBoundingClientRect().height+8;
+  const head=heads[section].getBoundingClientRect();
+  const available=innerHeight-top-10;
+  const lead=active===start[section]&&box.bottom-head.top<=available?box.top-head.top:0;
+  if(force||box.top<top-3||box.bottom>innerHeight-6){
+    const pad=force||lead?lead:Math.min(45,Math.max(0,(available-box.height)*.25));
+    window.scrollBy(0,Math.round(box.top-top-pad));
+  }
+}
+function draw(t,autoScroll=false){
+  clock=t;
+  timeline.value=String(t);
+  timeline.style.setProperty('--progress',100*t/duration+'%');
+  el('now').textContent=toTime(t);
+  const i=t>=bars[bars.length-1].end?-2:indexAt(t);
+  const j=i===-2?sections.length-1:i<0?0:owners[i];
+  if(section!==j){
+    section=j;
+    part.value=String(j);
+    el('next').disabled=j===sections.length-1;
+  }
+  if(i!==active){
+    if(active>=0){
+      buttons[active].classList.remove('current');
+      buttons[active].removeAttribute('aria-current');
+    }
+    active=i;
+    if(i>=0){
+      buttons[i].classList.add('current');
+      buttons[i].setAttribute('aria-current','true');
+      el('where').textContent='Bar '+bars[i].n;
+      el('cue').textContent=bars[i].tag||sections[j].hint||sections[j].name;
+    }else{
+      el('where').textContent=i===-1?'Intro':'End';
+      el('cue').textContent=i===-1?'First guitar entry at '+bars[0].t.toFixed(2)+' seconds.':'Let the recording fade.';
+    }
+    el('cue').title=el('cue').textContent;
+    if(autoScroll&&follow) scrollToActive();
+  }
+  if(active>=0){
+    const b=bars[active], frac=Math.max(0,Math.min(1,(t-b.t)/(b.end-b.t)));
+    cursor[active].setAttribute('transform','translate('+(left+6*dx*frac)+' 0)');
+  }
+}
+function seek(t,scroll=true){
+  resetClicks();
+  const pos=Math.max(0,Math.min(t,duration));
+  if(ready) audio.currentTime=pos;
+  draw(pos);
+  if(scroll) scrollToActive(true);
+}
+function goTo(s){
+  seek(s<0?0:bars[start[Math.min(s,start.length-1)]].t);
+}
+function setFollow(on){
+  follow=on;
+  el('follow').setAttribute('aria-pressed',String(on));
+  if(on) scrollToActive(true);
+}
+function frame(){
+  if(audio.paused||audio.ended) return;
+  const t=audio.currentTime;
+  if(loop&&t>=(bars[start[section+1]]?.t??bars[bars.length-1].end)){
+    goTo(section);
+  }else{draw(t,true);beats()}
+  anim=requestAnimationFrame(frame);
+}
+function showNotice(msg){
+  el('message').textContent=msg;
+  el('notice').hidden=!msg;
+}
+function setRate(){
+  resetClicks();
+  audio.preservesPitch=true;
+  audio.playbackRate=Number(el('speed').value);
+}
+async function toggle(){
+  if(!ready){el('file').click();return;}
+  if(!audio.paused){audio.pause();return;}
+  if(audio.ended||clock>=duration-.01) goTo(loop?section:-1);
+  if(loop&&active<0) goTo(section);
+  if(follow) scrollToActive();
+  try{await audio.play();showNotice('');}
+  catch(e){if(e.name!=='AbortError') showNotice('Playback failed. Choose the original recording with Open WAV.');}
+}
+el('play').onclick=toggle;
+el('prev').onclick=()=>goTo(section-1);
+el('next').onclick=()=>goTo(section+1);
+part.onchange=()=>goTo(Number(part.value));
+el('speed').onchange=setRate;
+el('meter').onchange=()=>{
+  resetClicks();
+  const simple=el('meter').value==='3';
+  el('score').classList.toggle('simple',simple);
+  el('timeSig').textContent=simple?'Capo 1 · 3/4 · 147 bpm':'Capo 1 · 6/8 · 98 bpm';
+  el('count').innerHTML=simple?'Count <em>1</em> &amp; <em>2</em> &amp; <em>3</em> &amp; &nbsp;·&nbsp; Quarter = 147 bpm':'Count <em>1</em> 2 3 &nbsp; <em>4</em> 5 6 &nbsp;·&nbsp; Dotted quarter = 98 bpm';
+};
+el('loop').onclick=()=>{
+  loop=!loop;
+  el('loop').setAttribute('aria-pressed',String(loop));
+  if(loop&&active<0) goTo(section);
+};
+el('follow').onclick=()=>setFollow(!follow);
+el('top').onclick=()=>{if(!audio.paused) setFollow(false);window.scrollTo(0,0);};
+timeline.oninput=()=>{seek(Number(timeline.value),false);if(follow) scrollToActive();};
+document.addEventListener('keydown',e=>{
+  if(e.code!=='Space'||e.target.matches('input,select,button')||e.altKey||e.ctrlKey||e.metaKey) return;
+  e.preventDefault();
+  if(!e.repeat) toggle();
+});
+function browsing(){if(follow&&!audio.paused) setFollow(false);}
+window.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>1&&!e.ctrlKey) browsing();},{passive:true});
+window.addEventListener('touchmove',e=>{if(!el('deck').contains(e.target)) browsing();},{passive:true});
+audio.addEventListener('play',()=>{
+  el('play').setAttribute('aria-label','Pause');
+  cancelAnimationFrame(anim);
+  frame();
+});
+audio.addEventListener('pause',()=>{
+  cancelAnimationFrame(anim);
+  el('play').setAttribute('aria-label','Play');
+  if(ready) draw(audio.currentTime);
+});
+audio.addEventListener('ended',()=>{
+  if(loop){goTo(section);toggle();}
+  else draw(duration);
+});
+audio.addEventListener('loadedmetadata',()=>{
+  if(!Number.isFinite(audio.duration)) return;
+  ready=true;
+  duration=audio.duration;
+  timeline.max=String(duration);
+  el('length').textContent=toTime(Math.round(duration));
+  setRate();
+  showNotice(Math.abs(duration-294.88)>1?'This file has a different duration. Choose the original WAV to match the tab.':'');
+  seek(clock,false);
+});
+audio.addEventListener('error',()=>{
+  ready=false;
+  el('play').setAttribute('aria-label','Play');
+  showNotice('Choose “'+source+'” with Open WAV to play along. The tab works offline.');
+});
+el('file').onchange=()=>{
+  const file=el('file').files[0];
+  if(!file) return;
+  audio.pause();
+  ready=false;
+  if(fileURL) URL.revokeObjectURL(fileURL);
+  fileURL=URL.createObjectURL(file);
+  audio.src=fileURL;
+  el('source').textContent='Recording · '+file.name;
+  el('file').value='';
+};
+el('meter').onchange();
+draw(0);
+audio.src=encodeURIComponent(source);
+</script>
+</body>
+</html>
